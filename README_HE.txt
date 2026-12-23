@@ -11,7 +11,7 @@ U מסמן בכתום את המקטעים הדורשים אימות, F9 מעבי
 Survey/anchors.json כולל סימונים, שאריות התאמה וציוני שקיעה. Survey/fences.json מתעד את חיפוש הקצוות לפני הפרשנות הידנית, לרבות מועמדים שנדחו. הגאומטריה הסופית נמצאת ב־Survey.cs וב־FieldPilot.cs. נתוני הביצועים ב־Survey/performance.csv נמדדו ב־6000.0.25f1 לפני שדרוג המנוע, במצלמת RenderTexture ברזולוציה 1920×1080, בשלושה סבבים בשמונה זוויות עם LOD פעיל. מדד זה אינו קצב התצוגה של המסך.
 
 
-פתחו ב־Unity Hub דרך Add project from disk ובחרו בתיקייה RealScapeIndoor שמכילה Assets, Packages ו־ProjectSettings. גרסת היעד היא 6000.0.25f1 עם Built-in Render Pipeline. מומלץ לפתוח כפרויקט נפרד.
+פתחו ב־Unity Hub דרך Add project from disk ובחרו בתיקייה RealScapeIndoor שמכילה Assets, Packages ו־ProjectSettings. גרסת היעד היא 6000.3.16f1 עם Built-in Render Pipeline. מומלץ לפתוח כפרויקט נפרד.
 לאחר הייבוא בחרו RealScapeIndoor > Open Site ואז Play. הסצנה נמצאת ב־Assets/RealScapeIndoor/RealScapeIndoor.unity. הקרקע, המבנים והצמחייה נוצרים בזמן Play. לפני ההפעלה התצוגה עשויה להיות ריקה. לחצו בתוך חלון Game לקבלת שליטה.
 1 מבט כללי, 2 בית האבן, 3 גג הפח, 4 מתחם הסככות, 5 המטע.
 WASD תנועה, לחצן עכבר ימני לסיבוב, E עלייה, Q ירידה, Shift האצה, גלגלת לשינוי מהירות.
