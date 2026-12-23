@@ -1,0 +1,24 @@
+{
+  "registered_images": 57,
+  "raw_points": 59722,
+  "filtered_points": 48144,
+  "gps_reference_lat_lon_alt": [
+    32.24304055555556,
+    34.83740683333333,
+    66.703
+  ],
+  "coordinates": "Local ENU meters relative to the GPS reference",
+  "gps_alignment_rmse_m": 1.3330449512927411,
+  "gps_alignment_median_error_m": 1.3088126236097106,
+  "gps_alignment_max_error_m": 1.924815106648955,
+  "bounds_enu_min_m": [
+    -235.07638448731413,
+    -338.24090678329026,
+    -70.12152860407234
+  ],
+  "bounds_enu_max_m": [
+    358.892665072709,
+    142.96806124194276,
+    -45.87870300540978
+  ]
+}

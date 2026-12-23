@@ -1,0 +1,9 @@
+CottageShell / CottageInside / exterior CottageOutside CottageOutside
+Equipment A True B False
+point 0 error 0
+return 0
+point 1 error 0
+return 1.907349E-06
+point 2 error 0
+return 0
+DONE

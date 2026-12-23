@@ -1,0 +1,62 @@
+using UnityEngine;
+namespace RealScapeIndoor {
+public sealed partial class RealScapeIndoorFly {
+ bool help;
+ GUIStyle hebrew,heading,keys,button;
+ Font helpFont;
+ static readonly string[,] commands={
+ {"1 – 5","מעבר לתצפיות בשטח וחזרה לטיסה"},
+ {"6","הליכה בכניסה לבית"},
+ {"7 / 8","מעבר לחדרים בתוך הבית"},
+ {"9","מעבר בין הבתים או כניסה לבית ההשוואה מטיסה"},
+ {"0","מבט על שני הבתים וחזרה לטיסה"},
+ {"W A S D","תנועה קדימה ושמאלה ואחורה וימינה"},
+ {"Right drag","גרירה בלחצן הימני לסיבוב המבט"},
+ {"Left Shift","החזקה לתנועה מהירה"},
+ {"Q / E","ירידה ועלייה בטיסה"},
+ {"Wheel","גלגלת לשינוי מהירות הטיסה"},
+ {"V","הצגה או הסתרה של הצמחייה"},
+ {"B","מעבר בין פירוט דינמי לפירוט מלא של העצים"},
+ {"H","הצגה או הסתרה של נתוני הביצועים והמיקום"},
+ {"F1","פתיחה וסגירה של ההוראות"},
+ {"Esc","סגירת ההוראות או יציאה כשהחלון סגור"}
+ };
+ // IMGUI draws in visual order. Keep Latin shortcuts in their own column.
+ static string Visual(string s){var a=s.ToCharArray();System.Array.Reverse(a);return new string(a);}
+ static void Fill(Rect r,Color color){var old=GUI.color;GUI.color=color;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
+ void DrawHelp(){
+ if(hebrew==null){
+ helpFont=Font.CreateDynamicFontFromOSFont("Arial",18);
+ hebrew=new GUIStyle(GUI.skin.label){font=helpFont,fontSize=18,alignment=TextAnchor.MiddleRight};
+ hebrew.normal.textColor=Color.white;
+ heading=new GUIStyle(hebrew){fontSize=25,fontStyle=FontStyle.Bold};
+ keys=new GUIStyle(GUI.skin.label){fontSize=16,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleCenter};
+ keys.normal.textColor=new Color(.54f,.93f,.84f);
+ button=new GUIStyle(GUI.skin.button){font=helpFont,fontSize=17,fontStyle=FontStyle.Bold};
+ }
+ float scale=Mathf.Min(Screen.width/640f,Screen.height/674f,Mathf.Max(1f,Screen.height/1000f));
+ var previous=GUI.matrix;
+ GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
+ float w=Screen.width/scale,h=Screen.height/scale;
+ if(!help){
+ if(GUI.Button(new Rect(w-150,14,136,40),Visual("הוראות")+"   F1",button))help=true;
+ }else{
+ Fill(new Rect(0,0,w,h),new Color(0,0,0,.53f));
+ GUI.BeginGroup(new Rect((w-600)/2,(h-636)/2,600,636));
+ Fill(new Rect(0,0,600,570),new Color(.045f,.10f,.125f));
+ Fill(new Rect(0,0,600,4),new Color(.31f,.83f,.69f));
+ GUI.Label(new Rect(85,14,489,40),Visual("הוראות הפעלה"),heading);
+ if(GUI.Button(new Rect(18,16,40,36),"X",button))help=false;
+ for(int i=0;i<commands.GetLength(0);i++){
+ float y=65+i*33;
+ if(i%2==0)Fill(new Rect(16,y,568,33),new Color(1,1,1,.055f));
+ GUI.Label(new Rect(20,y,125,33),commands[i,0],keys);
+ GUI.Label(new Rect(148,y,425,33),Visual(commands[i,1]),hebrew);
+ }
+ if(GUI.Button(new Rect(202,576,196,42),Visual("סגירה")+"   Esc",button))help=false;
+ GUI.EndGroup();
+ }
+ GUI.matrix=previous;
+ }
+}
+}
