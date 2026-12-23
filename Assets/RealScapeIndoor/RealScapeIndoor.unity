@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 1001}
   - component: {fileID: 1002}
   m_Layer: 0
-  m_Name: RealScapeIndoor ENU - Press Play
+  m_Name: RealScape Indoor ENU - Press Play
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

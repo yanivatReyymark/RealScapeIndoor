@@ -25,12 +25,12 @@ public static class RealScapeIndoorTools {
  static T Load<T>(string name) where T:UnityEngine.Object{
  var asset=AssetDatabase.LoadAssetAtPath<T>(Dir+name);
  if(!asset)throw new System.Exception("Missing "+name);return asset;}
- [MenuItem("RealScapeIndoor/Open Site")]
+ [MenuItem("RealScape Indoor/Open Site")]
  public static void Open(){
  if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
  var scene=EditorSceneManager.OpenScene(Scene);
  var s=Object.FindFirstObjectByType<RealScapeIndoorSite>();
- if(!s)s=new GameObject("RealScapeIndoor ENU").AddComponent<RealScapeIndoorSite>();
+ if(!s)s=new GameObject("RealScape Indoor ENU").AddComponent<RealScapeIndoorSite>();
  s.heights=Load<TextAsset>("h2.bytes");s.buildings=Load<TextAsset>("mesh.bytes");
  s.instances=Load<TextAsset>("instances.bytes");s.templates=Load<TextAsset>("veg.bytes");
  s.groundImage=Load<Texture2D>("sitebase.jpg");s.houseImage=Load<Texture2D>("sitetex.jpg");s.crowns=Load<Texture2D>("lod.png");
@@ -43,14 +43,14 @@ public static class RealScapeIndoorTools {
  EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
  EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};
  AssetDatabase.SaveAssets();Selection.activeObject=s;
- Debug.Log("RealScapeIndoor is ready. Press Play to generate terrain, buildings and vegetation.");
+ Debug.Log("RealScape Indoor is ready. Press Play to generate terrain, buildings and vegetation.");
  }
- [MenuItem("RealScapeIndoor/Build Windows x64")]
+ [MenuItem("RealScape Indoor/Build Windows x64")]
  public static void Build(){
  if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
- PlayerSettings.productName="RealScapeIndoor";
+ PlayerSettings.productName="RealScape Indoor";
  Open();Directory.CreateDirectory("Builds/Windows");
- var report=BuildPipeline.BuildPlayer(new[]{Scene},"Builds/Windows/RealScapeIndoor.exe",BuildTarget.StandaloneWindows64,BuildOptions.None);
+ var report=BuildPipeline.BuildPlayer(new[]{Scene},"Builds/Windows/RealScape Indoor.exe",BuildTarget.StandaloneWindows64,BuildOptions.None);
  if(report.summary.result!=BuildResult.Succeeded)throw new System.Exception("Build failed: "+report.summary.result);
  }
 }

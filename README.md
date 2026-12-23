@@ -1,4 +1,4 @@
-# RealScapeIndoor
+# RealScape Indoor
 
 ## תשתיות לפי תצלומי הרחפן | דצמבר 2026
 
@@ -12,7 +12,7 @@ Survey/anchors.json כולל סימונים, שאריות התאמה וציונ�
 
 
 
-פרויקט Unity 6 בגרסה 6000.3.16f1. פותחים את תיקיית הפרויקט ב־Unity Hub ובוחרים בתפריט RealScapeIndoor > Open Site ואז Play. לבניית Windows בוחרים RealScapeIndoor > Build Windows x64. קובץ ההפעלה ייווצר ב־Builds/Windows/RealScapeIndoor.exe.
+פרויקט Unity 6 בגרסה 6000.3.16f1. פותחים את תיקיית הפרויקט ב־Unity Hub ובוחרים בתפריט RealScape Indoor > Open Site ואז Play. לבניית Windows בוחרים RealScape Indoor > Build Windows x64. קובץ ההפעלה ייווצר ב־Builds/Windows/RealScape Indoor.exe.
 
 ## גרסה קודמת • שלב 4 | גדרות וקווי חשמל
 

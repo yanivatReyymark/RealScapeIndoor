@@ -106,7 +106,7 @@ public sealed class RealScapeIndoorSite : MonoBehaviour {
  view.nearClipPlane=.12f;view.farClipPlane=1700;view.fieldOfView=56;
  view.clearFlags=CameraClearFlags.SolidColor;view.backgroundColor=new Color(.66f,.79f,.85f);
  view.gameObject.AddComponent<RealScapeIndoorFly>().site=this;
- Debug.Log("RealScapeIndoor ready: 585600 terrain triangles, 5 structures, "+types.Length+" plants");}
+ Debug.Log("RealScape Indoor ready: 585600 terrain triangles, 5 structures, "+types.Length+" plants");}
  void LateUpdate(){
  full=middle=impostorCount=0;if(!vegetation||!view)return;
  GeometryUtility.CalculateFrustumPlanes(view,planes);Array.Clear(count,0,count.Length);

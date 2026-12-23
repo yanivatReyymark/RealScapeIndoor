@@ -93,7 +93,7 @@ public sealed partial class RealScapeIndoorFly : MonoBehaviour {
  void OnGUI(){
  DrawHelp();if(help||!hud)return;
  var pos=transform.position;
- GUI.Box(new Rect(14,14,425,121),"RealScapeIndoor   |   "+(walking?(NearB?"B • Stage 2":"A • Stage 3"):"ENU")+"   |   "+(site.dynamicLOD?"Dynamic LOD":"Full meshes"));
+ GUI.Box(new Rect(14,14,425,121),"RealScape Indoor   |   "+(walking?(NearB?"B • Stage 2":"A • Stage 3"):"ENU")+"   |   "+(site.dynamicLOD?"Dynamic LOD":"Full meshes"));
  GUI.Label(new Rect(28,40,405,24),$"{1/dt:F0} FPS    |    {site.full-site.middle} near  {site.middle} mid  {site.impostorCount} far    |    {(walking?1.6f:speed):F1} m/s");
  GUI.Label(new Rect(28,61,405,24),$"E {pos.x:F1}     N {pos.z:F1}     U {pos.y:F1} m");
  GUI.Label(new Rect(28,82,400,24),walking?"WASD walk   RMB look   Shift faster   1-5 fly":"WASD move   RMB look   Q/E down/up   Wheel speed");
