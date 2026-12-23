@@ -13,6 +13,41 @@ public sealed class RealScapeIndoorSite : MonoBehaviour {
  [NonSerialized] public int full, impostorCount, middle;
  public Camera view;
  public GameObject infrastructure {get;private set;}
+ Mesh originalGrade,pilotGrade;
+ MeshFilter terrainFilter;
+ MeshCollider terrainCollider;
+ internal void PreparePilotGrade(Vector3 a,Vector3 b,Vector3 f0,Vector3 f1){
+  var terrain=transform.Find("Terrain ENU");
+  terrainFilter=terrain.GetComponent<MeshFilter>();
+  terrainCollider=terrain.GetComponent<MeshCollider>();
+  originalGrade=terrainFilter.sharedMesh;
+  pilotGrade=Keep(Instantiate(originalGrade));
+  pilotGrade.name="Local pilot grade";
+  var vertices=pilotGrade.vertices;
+  // Preserve the central ENU heights and taper into the surrounding 1 m grid.
+  void Grade(Vector3 start,Vector3 end){
+   Vector3 axis=end-start;axis.y=0;
+   for(int z=Mathf.FloorToInt(146-Mathf.Max(start.z,end.z))-6;z<=Mathf.CeilToInt(146-Mathf.Min(start.z,end.z))+6;z++)
+   for(int x=Mathf.FloorToInt(240+Mathf.Min(start.x,end.x))-6;x<=Mathf.CeilToInt(240+Mathf.Max(start.x,end.x))+6;x++){
+    if(x<0||x>600||z<0||z>488)continue;
+    int k=z*601+x;
+    Vector3 offset=vertices[k]-start;offset.y=0;
+    float t=axis.sqrMagnitude>0?Vector3.Dot(offset,axis)/axis.sqrMagnitude:0;
+    float distance=(offset-axis*Mathf.Clamp01(t)).magnitude;
+    float weight=Mathf.SmoothStep(1,0,Mathf.InverseLerp(1.55f,5.5f,distance));
+    vertices[k].y=Mathf.Lerp(vertices[k].y,Mathf.LerpUnclamped(start.y,end.y,t),weight);
+   }
+  }
+  Grade(a,a);Grade(b,b);Grade(f0,f1);
+  pilotGrade.vertices=vertices;
+  pilotGrade.RecalculateNormals();pilotGrade.RecalculateBounds();
+ }
+ internal void UsePilotGrade(bool enabled){
+  var next=enabled?pilotGrade:originalGrade;
+  if(terrainFilter.sharedMesh==next)return;
+  terrainFilter.sharedMesh=next;
+  terrainCollider.sharedMesh=next;
+ }
  Mesh[] meshes=new Mesh[72];
  Material ground,wall,leaf,card;
  Matrix4x4[] transforms; int[] types; byte[] detail;

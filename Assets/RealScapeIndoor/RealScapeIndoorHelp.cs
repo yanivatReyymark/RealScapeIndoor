@@ -10,7 +10,10 @@ public sealed partial class RealScapeIndoorFly {
  {"7 / 8","מעבר לחדרים בתוך הבית"},
  {"9","מעבר בין הבתים או כניסה לבית ההשוואה מטיסה"},
  {"0","מבט על שני הבתים וחזרה לטיסה"},
- {"F2 / F3 / F4","עמוד התאורה, גדר הסככה וקו החשמל"},
+ {"F5 - F8","מבט כללי, עמוד הבית, עמוד המטע וגדר"},
+ {"P","השוואה לפיילוט השני מאותה זווית"},
+ {"U / F9","סימון ודאות נמוכה בכתום / מעבר לשער"},
+ {"F2 / F3 / F4","מסבך החצר, גדר הסככה ודרך המשק"},
  {"I","הצגה או הסתרה של גדרות ועמודים וכבלים"},
  {"W A S D","תנועה קדימה ושמאלה ואחורה וימינה"},
  {"Right drag","גרירה בלחצן הימני לסיבוב המבט"},
@@ -36,7 +39,7 @@ public sealed partial class RealScapeIndoorFly {
  keys.normal.textColor=new Color(.54f,.93f,.84f);
  button=new GUIStyle(GUI.skin.button){font=helpFont,fontSize=17,fontStyle=FontStyle.Bold};
  }
- float scale=Mathf.Min(Screen.width/640f,Screen.height/740f,Mathf.Max(1f,Screen.height/1000f));
+ float scale=Mathf.Min(Screen.width/640f,Screen.height/839f,Mathf.Max(1f,Screen.height/1000f));
  var previous=GUI.matrix;
  GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
  float w=Screen.width/scale,h=Screen.height/scale;
@@ -44,8 +47,8 @@ public sealed partial class RealScapeIndoorFly {
  if(GUI.Button(new Rect(w-150,14,136,40),Visual("הוראות")+"   F1",button))help=true;
  }else{
  Fill(new Rect(0,0,w,h),new Color(0,0,0,.53f));
- GUI.BeginGroup(new Rect((w-600)/2,(h-702)/2,600,702));
- Fill(new Rect(0,0,600,702),new Color(.045f,.10f,.125f));
+ GUI.BeginGroup(new Rect((w-600)/2,(h-801)/2,600,801));
+ Fill(new Rect(0,0,600,801),new Color(.045f,.10f,.125f));
  Fill(new Rect(0,0,600,4),new Color(.31f,.83f,.69f));
  GUI.Label(new Rect(85,14,489,40),Visual("הוראות הפעלה"),heading);
  if(GUI.Button(new Rect(18,16,40,36),"X",button))help=false;
@@ -55,7 +58,7 @@ public sealed partial class RealScapeIndoorFly {
  GUI.Label(new Rect(20,y,125,33),commands[i,0],keys);
  GUI.Label(new Rect(148,y,425,33),Visual(commands[i,1]),hebrew);
  }
- if(GUI.Button(new Rect(202,642,196,42),Visual("סגירה")+"   Esc",button))help=false;
+ if(GUI.Button(new Rect(202,741,196,42),Visual("סגירה")+"   Esc",button))help=false;
  GUI.EndGroup();
  }
  GUI.matrix=previous;

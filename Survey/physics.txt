@@ -1,0 +1,49 @@
+House True 1728
+Orchard True 1728
+Wire 1 True 1152
+Wire 2 True 1152
+Wire 3 True 1152
+Fence rails True 84
+Fence net True 12
+Court floodlight True 116
+S0 True 116
+S1 True 84
+S2 True 84
+S3 True 84
+S4 True 84
+Low - southern wire 1 True 576
+Low - southern wire 2 True 576
+Low - southern wire 3 True 576
+Courtyard truss True 4704
+Track gate True 264
+Low - Orchard1 True 592
+Low - Orchard1 net True 156
+Low - Orchard2 True 528
+Low - Orchard2 net True 144
+Low - Orchard3 True 396
+Low - Orchard3 net True 108
+Low - CourtWest1 True 60
+Low - CourtWest2 True 72
+Low - CourtWest3 True 24
+Low - CourtWest4 True 36
+Low - CourtEast1 True 60
+Low - CourtEast2 True 60
+Low - CourtEast3 True 36
+ShedSouth1 True 240
+ShedSouth1 net True 60
+ShedSouth2 True 220
+ShedSouth2 net True 60
+Low - Approach1 True 152
+Low - Approach1 net True 36
+Low - Approach2 True 88
+Low - Approach2 net True 24
+Low - Approach3 True 132
+Low - Approach3 net True 36
+Low - Track1 True 328
+Low - Track1 net True 84
+Low - Track2 True 308
+Low - Track2 net True 84
+Low - Track3 True 396
+Low - Track3 net True 108
+Low - Track4 True 308
+Low - Track4 net True 84

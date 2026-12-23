@@ -4,7 +4,7 @@ using V=UnityEngine.Vector3;
 namespace RealScapeIndoor {
 // Survey interpretation in local ENU metres. Positions, span profiles and fittings
 // are visual approximations. Each section is batched for independent culling.
-internal sealed class FieldWorks {
+internal sealed partial class FieldWorks {
  readonly RealScapeIndoorSite site;
  readonly V[] land;
  readonly Transform root;
@@ -13,6 +13,30 @@ internal sealed class FieldWorks {
  readonly List<Color32> colors=new List<Color32>();
  readonly List<Vector2> uv=new List<Vector2>();
  readonly List<int> indices=new List<int>();
+ // One static, closed collision mesh per render section. Keep the physics
+ // triangles separate from the open, double-sided display geometry.
+ readonly List<V> hull=new List<V>();
+ readonly List<int> triangles=new List<int>();
+ void Triangle(int a,int b,int c){
+  triangles.Add(a);triangles.Add(b);triangles.Add(c);
+ }
+ void Quad(int a,int b,int c,int d){
+  Triangle(a,b,c);Triangle(a,c,d);
+ }
+ void Panel(V a,V b,float ha=1.69f,float hb=1.69f){
+  // Treat chain link as a continuous 2 cm sheet, following the sloping rails.
+  V side=V.Cross(b-a,up).normalized*.01f;
+  int n=hull.Count;
+  foreach(V delta in new[]{side,-side}){
+   hull.Add(a+delta+.11f*up);hull.Add(b+delta+.11f*up);
+   hull.Add(b+delta+hb*up);hull.Add(a+delta+ha*up);
+  }
+  Quad(n,n+1,n+2,n+3);Quad(n+7,n+6,n+5,n+4);
+  for(int i=0;i<4;i++){
+   int j=(i+1)%4;
+   Quad(n+i,n+i+4,n+j+4,n+j);
+  }
+ }
  readonly List<(V a,V b)> panels=new List<(V,V)>();
  static readonly V up=V.up;
  static readonly Color metal=new Color32(156,155,141,255),rust=new Color32(115,81,60,255),
@@ -47,21 +71,37 @@ internal sealed class FieldWorks {
   V dx=V.Cross(dir,Mathf.Abs(dir.y)>.95f?V.right:up).normalized*diameter*.5f;
   V dy=V.Cross(dir,dx);
   V last=dx;
+  int start=hull.Count;
   for(int j=1;j<=sides;j++){
    float angle=j*(2*Mathf.PI/sides);
    V next=dx*Mathf.Cos(angle)+dy*Mathf.Sin(angle);
+   // Use the exact rings of each post, brace, insulator and wire segment.
+   hull.Add(a+last);hull.Add(b+last*taper);
+   int k=start+2*(j-1),l=start+2*(j%sides);
+   Quad(k,l,l+1,k+1);
+   if(j>1&&j<sides){
+    Triangle(start,l,k);
+    Triangle(start+1,k+1,l+1);
+   }
    float light=.70f+.34f*V.Dot((last+next).normalized,new V(-.45f,.78f,.42f));
    Face(a+last,a+next,b+next*taper,b+last*taper,color*light);
    if(diameter>.055f)Face(b,b+last*taper,b+next*taper,b,color);
    last=next;
   }
  }
- void Flush(string name,bool mesh=false){
+ void Flush(string name,bool mesh=false,bool overlay=false){
   if(points.Count==0)return;
   var m=site.Keep(new Mesh{name=name});
   if(points.Count>65535)m.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
   m.SetVertices(points);m.SetColors(colors);m.SetUVs(0,uv);m.SetTriangles(indices,0);
   var go=new GameObject(name);go.transform.SetParent(root,false);
+  if(!overlay){
+  var shape=site.Keep(new Mesh{name=name+" collision"});
+  if(hull.Count>65535)shape.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
+  shape.SetVertices(hull);shape.SetTriangles(triangles,0);
+  go.AddComponent<MeshCollider>().sharedMesh=shape;
+  }
+  hull.Clear();triangles.Clear();
   go.AddComponent<MeshFilter>().sharedMesh=m;
   var r=go.AddComponent<MeshRenderer>();r.sharedMaterial=mesh?net:solid;
   r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -92,7 +132,10 @@ internal sealed class FieldWorks {
    }
   }
   Flush(name+" posts");
-  foreach(var pair in panels)Face(pair.a+up*.11f,pair.b+up*.11f,pair.b+up*1.69f,pair.a+up*1.69f,Color.white,V.Distance(pair.a,pair.b));
+  foreach(var pair in panels){
+   Panel(pair.a,pair.b);
+   Face(pair.a+up*.11f,pair.b+up*.11f,pair.b+up*1.69f,pair.a+up*1.69f,Color.white,V.Distance(pair.a,pair.b));
+  }
   panels.Clear();Flush(name+" chain link",true);
  }
  void Tower(V p,float h){
@@ -125,11 +168,16 @@ internal sealed class FieldWorks {
    V cross=V.Cross(axis,up).normalized;
    Bar(top-cross*1.65f,top+cross*1.65f,.155f,metal);
    for(int side=-1;side<=1;side+=2)Bar(top-up*.8f,top+cross*side*1.24f,.073f,dark);
+   V[] ends=new V[3];
    for(int n=0;n<3;n++){
     V foot=top+cross*((n-1)*1.37f);
     Bar(foot,foot+up*.33f,.071f,dark,6);
     for(int k=0;k<3;k++)Bar(foot+up*(.1f+k*.071f),foot+up*(.15f+k*.071f),.183f,ceramic,8,.7f);
-    V end=foot+up*.34f;
+    ends[n]=foot+up*.34f;
+   }
+   if(i==1)Flush("South support");
+   for(int n=0;n<3;n++){
+    V end=ends[n];
     if(i>0){
      float sag=V.Distance(prev[n],end)*.032f;
      V a=prev[n];
@@ -170,8 +218,9 @@ internal sealed class FieldWorks {
   f.Fence("Shed south",-16,-72.3f,-4,-74.4f,5.1f,-75.7f);
   f.Fence("Shed approach",5.1f,-75.7f,6.4f,-66,7.5f,-60.2f,1,-59.5f);
   f.Fence("Track west",-5.6f,-83,-10.3f,-99,-14.2f,-117,-17.9f,-140,-20.6f,-158);
-  f.Line();f.Lights();
-  Debug.Log($"FieldWorks {f.posts} fence posts, {f.length:F1} m, {f.poles} power poles, {f.spans} spans, one lighting mast");
+  f.Line();f.Lights();f.Survey();
+  site.UsePilotGrade(true);
+  Debug.Log($"Survey active. Legacy reference: {f.posts} posts, {f.length:F1} m, {f.poles} poles, {f.spans} spans");
   return f.root.gameObject;
  }
 }
