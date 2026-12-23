@@ -36,7 +36,10 @@ public sealed partial class RealScapeIndoorFly : MonoBehaviour {
  void Go(int i){walking=false;legacy=false;if(body)body.enabled=false;site.view.nearClipPlane=.12f;site.view.fieldOfView=56;
  Vector3[] from={new Vector3(64,75,-177),new Vector3(33,-38,-19),new Vector3(3,-42,-43),new Vector3(-19,-39,-147),new Vector3(-115,-29,-55)};
  Vector3[] to={new Vector3(-9,-55,-50),new Vector3(2,-51,-4),new Vector3(-5,-53,-67),new Vector3(-25,-54,-191),new Vector3(-137,-54,-22)};
- if(i==5){transform.position=RealScapeIndoorCottage.World(19,9,-6);transform.LookAt(RealScapeIndoorCottage.World(0,1,-6));}
+ if(i==6){transform.position=new Vector3(18,-48,-36);transform.LookAt(new Vector3(5,-49,-22));}
+ else if(i==7){transform.position=new Vector3(11,-51.7f,-68);transform.LookAt(new Vector3(2,-53.6f,-66));}
+ else if(i==8){transform.position=new Vector3(-2,-49,-115);transform.LookAt(new Vector3(-12,-49,-105));}
+ else if(i==5){transform.position=RealScapeIndoorCottage.World(19,9,-6);transform.LookAt(RealScapeIndoorCottage.World(0,1,-6));}
  else {transform.position=from[i];transform.LookAt(to[i]);}pitch=transform.eulerAngles.x;yaw=transform.eulerAngles.y;
  }
  void Update(){
@@ -44,6 +47,10 @@ public sealed partial class RealScapeIndoorFly : MonoBehaviour {
  if(help){if(Input.GetKeyDown(KeyCode.Escape))help=false;return;}
  dt=Mathf.Lerp(dt,Time.unscaledDeltaTime,.07f);
  for(int i=0;i<5;i++)if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))Go(i);
+ if(Input.GetKeyDown(KeyCode.F2))Go(6);
+ if(Input.GetKeyDown(KeyCode.F3))Go(7);
+ if(Input.GetKeyDown(KeyCode.F4))Go(8);
+ if(Input.GetKeyDown(KeyCode.I))site.infrastructure.SetActive(!site.infrastructure.activeSelf);
  if(Input.GetKeyDown(KeyCode.Alpha0))Go(5);
  if(Input.GetKeyDown(KeyCode.Alpha9))Compare();
  if(walking)legacy=NearB;
@@ -66,9 +73,6 @@ public sealed partial class RealScapeIndoorFly : MonoBehaviour {
  GUI.Label(new Rect(28,40,405,24),$"{1/dt:F0} FPS    |    {site.full-site.middle} near  {site.middle} mid  {site.impostorCount} far    |    {(walking?1.6f:speed):F1} m/s");
  GUI.Label(new Rect(28,61,405,24),$"E {pos.x:F1}     N {pos.z:F1}     U {pos.y:F1} m");
  GUI.Label(new Rect(28,82,400,24),walking?"WASD walk   RMB look   Shift faster   1-5 fly":"WASD move   RMB look   Q/E down/up   Wheel speed");
- GUI.Label(new Rect(28,103,400,24),"6 entry   7/8 rooms   9 compare   0 both   H hide");}
+ GUI.Label(new Rect(28,103,400,24),"F2–F4 utilities   I toggle   6–9 houses   0 both   H hide");}
 }
 }
-
-
-

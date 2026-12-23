@@ -12,6 +12,7 @@ public sealed class RealScapeIndoorSite : MonoBehaviour {
  public float detailPixels=60;
  [NonSerialized] public int full, impostorCount, middle;
  public Camera view;
+ public GameObject infrastructure {get;private set;}
  Mesh[] meshes=new Mesh[72];
  Material ground,wall,leaf,card;
  Matrix4x4[] transforms; int[] types; byte[] detail;
@@ -33,7 +34,8 @@ public sealed class RealScapeIndoorSite : MonoBehaviour {
  using(var r=new BinaryReader(new MemoryStream(heights.bytes)))for(int i=0;i<v.Length;i++){
  int x=i%601,y=i/601;v[i]=new Vector3(x-240,(float)r.ReadDouble(),146-y);v[i].y=RealScapeIndoorCottage.Level(v[i]);uv[i]=new Vector2(x/600f,1-y/488f);
  if(x<600&&y<488){f[k++]=i;f[k++]=i+1;f[k++]=i+601;f[k++]=i+1;f[k++]=i+602;f[k++]=i+601;}}
- Place(Shape("Terrain ENU",v,uv,f),ground);}
+ Place(Shape("Terrain ENU",v,uv,f),ground);
+ infrastructure=FieldWorks.Create(this,v);}
  void Structures(){
  byte[] src=buildings.bytes;
  for(int j=0;j<3;j++){
@@ -98,5 +100,3 @@ public sealed class RealScapeIndoorSite : MonoBehaviour {
  void OnDestroy(){foreach(var o in transient)if(o)Destroy(o);}
 }
 }
-
-
