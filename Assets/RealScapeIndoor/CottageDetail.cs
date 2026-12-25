@@ -7,15 +7,16 @@ internal sealed class CottageDetail {
  readonly List<V> verts=new List<V>();
  readonly List<Vector2> uv=new List<Vector2>();
  readonly List<Color32> tint=new List<Color32>();
+ readonly List<Vector2> materialIds=new List<Vector2>();
  readonly List<int> faces=new List<int>();
  readonly System.Random random=new System.Random(2048);
  float R(float a,float b)=>Mathf.Lerp(a,b,(float)random.NextDouble());
  struct Finish {
-  public int tile;
+  public int tile,id;
   public float x,y,w,h;
   public Color col;
-  public Finish(int t,float x,float y,float w,float h){tile=t;this.x=x;this.y=y;this.w=w;this.h=h;col=Color.white;}
-  public Finish(int rgb){tile=-1;x=y=w=h=0;col=new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,0);}
+  public Finish(int t,float x,float y,float w,float h){id=t==3?11:t==4?14:9;tile=t;this.x=x;this.y=y;this.w=w;this.h=h;col=Color.white;}
+  public Finish(int rgb,int material=14){id=material;tile=-1;x=y=w=h=0;col=new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,0);}
  }
  readonly Finish wood=new Finish(14,.26f,.34f,.52f,.031f), iron=new Finish(0x383332), rust=new Finish(0x694836),
  plank=new Finish(2,.19f,.29f,.12f,.36f), stone=new Finish(3,.05f,.05f,.19f,.14f),
@@ -24,7 +25,7 @@ internal sealed class CottageDetail {
  void Face(V a,V b,V c,V d,Finish f,float shade=1){
   int n=verts.Count;
   void Add(V p,float s,float t){
-   verts.Add(p);
+   verts.Add(p);materialIds.Add(new Vector2(f.id,0));
    uv.Add(new Vector2(((f.tile%4)+f.x+f.w*s)/4,1-((f.tile/4)+f.y+f.h*t)/4));
    Color col=f.col*shade;col.a=f.col.a;tint.Add(col);
   }
@@ -70,10 +71,10 @@ internal sealed class CottageDetail {
    Beam(middle,tip,.009f,.009f,mat);
    if(i%3==0)Beam(tip,tip-u*.1f,.013f,.011f,mat);
   }
-  Hoop(V.Lerp(foot,top,.67f),r*.86f,.009f,new Finish(0x448879));
+  Hoop(V.Lerp(foot,top,.67f),r*.86f,.009f,new Finish(0x448879,17));
  }
  void Crate(float x,float y,float z,int rgb){
-  var plastic=new Finish(rgb);
+  var plastic=new Finish(rgb,17);
   V center=new V(x,y,z);
   Beam(center-V.right*.32f,center+V.right*.32f,.43f,.033f,plastic);
   for(int i=0;i<4;i++){
@@ -92,7 +93,7 @@ internal sealed class CottageDetail {
   foreach(float x in new[]{-.12f,.46f,.98f})Bundle(x,-2.56f,.26f,R(1.22f,1.53f));
   foreach(float x in new[]{-2.41f,-1.93f,.09f,.62f})Bundle(x,.53f,.235f,R(1.11f,1.29f));
   for(int i=0;i<3;i++)Bundle(-2.39f,1.17f+i*.4f,.214f,1.23f);
-  var hose=new Finish(0x282830);
+  var hose=new Finish(0x282830,18);
   for(int i=0;i<9;i++){
    Hoop(new V(-2.33f+i*.039f,.46f,2.68f),.412f,.024f,hose,65+i*2);
    Hoop(new V(.89f,.033f+i*.047f,2.85f),.37f,.022f,hose);
@@ -119,7 +120,7 @@ internal sealed class CottageDetail {
    }
   }
   V tub=new V(-1.65f,0,2.87f);
-  var blue=new Finish(0x3868a6);
+  var blue=new Finish(0x3868a6,17);
   for(int i=0;i<20;i++){
    V a=Quaternion.Euler(0,i*18,0)*V.right,b=Quaternion.Euler(0,(i+1)*18,0)*V.right;
    Face(tub+a*.18f,tub+b*.18f,tub+b*.27f+V.up*.47f,tub+a*.27f+V.up*.47f,blue,.72f+.25f*a.x);
@@ -176,7 +177,7 @@ internal sealed class CottageDetail {
  void Publish(RealScapeIndoorSite site,string name,float cutoff){
   var go=new GameObject(name);go.transform.SetParent(root,false);
   var mesh=site.Keep(new Mesh{name=name,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32});
-  mesh.SetVertices(verts);mesh.SetUVs(0,uv);mesh.SetColors(tint);mesh.SetTriangles(faces,0);
+  mesh.SetVertices(verts);mesh.SetUVs(1,materialIds);materialIds.Clear();mesh.SetUVs(0,uv);mesh.SetColors(tint);mesh.SetTriangles(faces,0);
   go.AddComponent<MeshFilter>().sharedMesh=mesh;
   var renderer=go.AddComponent<MeshRenderer>();
   renderer.sharedMaterial=site.Keep(new Material(Resources.Load<Shader>("CottageDetail")){mainTexture=Resources.Load<Texture2D>("CottageInside")});
@@ -191,4 +192,3 @@ internal sealed class CottageDetail {
  }
 }
 }
-

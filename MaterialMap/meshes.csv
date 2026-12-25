@@ -1,0 +1,80 @@
+group,name,active,triangles,ids
+Original,Orchard edge posts,False,2320,14
+Original,Orchard edge chain link,False,68,14
+Original,Court west posts,False,1584,14
+Original,Court west chain link,False,44,14
+Original,Court east posts,False,1104,14
+Original,Court east chain link,False,30,14
+Original,Shed south posts,False,688,14
+Original,Shed south chain link,False,18,14
+Original,Shed approach posts,False,784,14
+Original,Shed approach chain link,False,20,14
+Original,Track west posts,False,2096,14
+Original,Track west chain link,False,60,14
+Original,Line support 1,False,1432,13|14
+Original,South support,False,504,13|14
+Original,Line support 2,False,576,14
+Original,Line support 3,False,1080,13|14
+Original,Line support 4,False,1080,13|14
+Original,Line support 5,False,1080,13|14
+Original,Line support 6,False,1080,13|14
+Original,Stone house floodlights,False,1140,14
+Pilot,House,True,1320,13|14
+Pilot,Orchard,True,1320,13|14
+Pilot,Wire 1,True,768,14
+Pilot,Wire 2,True,768,14
+Pilot,Wire 3,True,768,14
+Pilot,Fence rails,True,104,14
+Pilot,Fence net,True,2,14
+Survey,Court floodlight,True,144,14
+Survey,S0,True,144,14
+Survey,S1,True,96,13|14
+Survey,S2,True,96,13|14
+Survey,S3,True,96,13|14
+Survey,S4,True,96,13|14
+Survey,Low - southern wire 1,True,384,14
+Survey,Low - southern wire 2,True,384,14
+Survey,Low - southern wire 3,True,384,14
+Survey,Courtyard truss,True,3264,14
+Survey,Track gate,True,256,14
+Survey,Low - Orchard1,True,544,14
+Survey,Low - Orchard1 net,True,26,14
+Survey,Low - Orchard2,True,480,14
+Survey,Low - Orchard2 net,True,24,14
+Survey,Low - Orchard3,True,360,14
+Survey,Low - Orchard3 net,True,18,14
+Survey,Low - CourtWest1,True,80,10
+Survey,Low - CourtWest2,True,96,10
+Survey,Low - CourtWest3,True,32,10
+Survey,Low - CourtWest4,True,48,10
+Survey,Low - CourtEast1,True,80,10
+Survey,Low - CourtEast2,True,80,10
+Survey,Low - CourtEast3,True,48,10
+Survey,ShedSouth1,True,224,14
+Survey,ShedSouth1 net,True,10,14
+Survey,ShedSouth2,True,200,14
+Survey,ShedSouth2 net,True,10,14
+Survey,Low - Approach1,True,144,14
+Survey,Low - Approach1 net,True,6,14
+Survey,Low - Approach2,True,80,14
+Survey,Low - Approach2 net,True,4,14
+Survey,Low - Approach3,True,120,14
+Survey,Low - Approach3 net,True,6,14
+Survey,Low - Track1,True,304,14
+Survey,Low - Track1 net,True,14,14
+Survey,Low - Track2,True,280,14
+Survey,Low - Track2 net,True,14,14
+Survey,Low - Track3,True,360,14
+Survey,Low - Track3 net,True,18,14
+Survey,Low - Track4,True,280,14
+Survey,Low - Track4 net,True,14,14
+RealScape Indoor ENU - Press Play,Stone House,True,3432,10|11|12|13
+RealScape Indoor ENU - Press Play,White Roof,True,1964,10|15
+RealScape Indoor ENU - Press Play,Farm and sheds,True,534,10|12|15
+A | Stage 3 interior,CottageInside,True,66,9|10|12
+A | Stage 3 interior,CottageOutside,True,74,10|11|13
+A | Stage 3 interior,Timbers and openings,True,792,9|11|14
+A | Stage 3 interior,Stored equipment,True,29492,9|14|17|18
+B | Stage 2 interior,CottageInside,True,66,9|10|12
+B | Stage 2 interior,CottageOutside,True,74,10|11|13
+B | Stage 2 interior,Timbers and openings,True,240,9|11|14

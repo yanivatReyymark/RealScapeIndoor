@@ -4,7 +4,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.Rendering;
 namespace RealScapeIndoor {
-public sealed class RealScapeIndoorSite : MonoBehaviour {
+public sealed partial class RealScapeIndoorSite : MonoBehaviour {
  public TextAsset heights, buildings, templates, instances;
  public Texture2D groundImage, houseImage, crowns;
  public Shader surface, impostor;
@@ -108,6 +108,7 @@ public sealed class RealScapeIndoorSite : MonoBehaviour {
  view.gameObject.AddComponent<RealScapeIndoorFly>().site=this;
  Debug.Log("RealScape Indoor ready: 585600 terrain triangles, 5 structures, "+types.Length+" plants");}
  void LateUpdate(){
+
  full=middle=impostorCount=0;if(!vegetation||!view)return;
  GeometryUtility.CalculateFrustumPlanes(view,planes);Array.Clear(count,0,count.Length);
  float focal=view.pixelHeight*.5f/Mathf.Tan(view.fieldOfView*Mathf.Deg2Rad*.5f);
@@ -127,10 +128,12 @@ public sealed class RealScapeIndoorSite : MonoBehaviour {
  if(level==2)impostorCount++;else {full++;if(level==1)middle++;}
  groups[g][count[g]++]=m;
  }
+
  for(int j=0;j<72;j++)if(count[j]>0){
- var material=j<48?leaf:card;
- if(SystemInfo.supportsInstancing)Graphics.DrawMeshInstanced(meshes[j],0,material,groups[j],count[j],null,ShadowCastingMode.Off,false,0,view,LightProbeUsage.Off);
- else for(int t=0;t<count[j];t++)Graphics.DrawMesh(meshes[j],groups[j][t],material,0,view);
+ var material=MapOn?(j<48?mapLeaf:mapCard):(j<48?leaf:card);
+ var drawMesh=MapOn?mapTrees[j]:meshes[j];
+ if(SystemInfo.supportsInstancing)Graphics.DrawMeshInstanced(drawMesh,0,material,groups[j],count[j],null,ShadowCastingMode.Off,false,0,view,LightProbeUsage.Off);
+ else for(int t=0;t<count[j];t++)Graphics.DrawMesh(drawMesh,groups[j][t],material,0,view);
  }}
  void OnDestroy(){foreach(var o in transient)if(o)Destroy(o);}
 }

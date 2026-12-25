@@ -32,7 +32,7 @@ public sealed partial class RealScapeIndoorFly : MonoBehaviour {
   transform.rotation=Quaternion.Euler(pitch,yaw,0);body.enabled=true;
  }
  public CollisionFlags Walk(Vector3 delta){return body.Move(delta+Vector3.down*(3*Time.deltaTime));}
- void Start(){Go(0);}
+ void Start(){InitDisplay();Go(0);BuildTrail();if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-autoTour")>=0)BeginTour();}
  bool pilot=true,review;
  void SetPilot(bool on){
   pilot=on;
@@ -56,9 +56,15 @@ public sealed partial class RealScapeIndoorFly : MonoBehaviour {
  else {transform.position=from[i];transform.LookAt(to[i]);}pitch=transform.eulerAngles.x;yaw=transform.eulerAngles.y;
  }
  void Update(){
+ DisplayInput();
  if(Input.GetKeyDown(KeyCode.F1)){help=!help;return;}
  if(help){if(Input.GetKeyDown(KeyCode.Escape))help=false;return;}
  dt=Mathf.Lerp(dt,Time.unscaledDeltaTime,.07f);
+ if(Input.GetKeyDown(KeyCode.M))ToggleMap();
+ if(Input.GetKeyDown(KeyCode.C))ToggleConfidence();
+ if(Input.GetKeyDown(KeyCode.G)){TrailTour();return;}
+ if(Input.GetKeyDown(KeyCode.J)&&!site.MapOn)gravel=(gravel+1)%3;
+ if(TourInput())return;
  for(int i=0;i<5;i++)if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))Go(i);
  if(Input.GetKeyDown(KeyCode.F2))Go(6);
  if(Input.GetKeyDown(KeyCode.F3))Go(7);
@@ -94,9 +100,9 @@ public sealed partial class RealScapeIndoorFly : MonoBehaviour {
  DrawHelp();if(help||!hud)return;
  var pos=transform.position;
  GUI.Box(new Rect(14,14,425,121),"RealScape Indoor   |   "+(walking?(NearB?"B • Stage 2":"A • Stage 3"):"ENU")+"   |   "+(site.dynamicLOD?"Dynamic LOD":"Full meshes"));
- GUI.Label(new Rect(28,40,405,24),$"{1/dt:F0} FPS    |    {site.full-site.middle} near  {site.middle} mid  {site.impostorCount} far    |    {(walking?1.6f:speed):F1} m/s");
+ GUI.Label(new Rect(28,40,405,24),$"{1/dt:F0} FPS    |    {site.full-site.middle} near  {site.middle} mid  {site.impostorCount} far    |    {(touring ? Rates[rate] : (walking?1.6f:speed)):F1} {(touring?"x":"m/s")}");
  GUI.Label(new Rect(28,61,405,24),$"E {pos.x:F1}     N {pos.z:F1}     U {pos.y:F1} m");
- GUI.Label(new Rect(28,82,400,24),walking?"WASD walk   RMB look   Shift faster   1-5 fly":"WASD move   RMB look   Q/E down/up   Wheel speed");
+ GUI.Label(new Rect(28,82,400,24),touring?"Space pause   +/- speed   T stop   H HUD":walking?"WASD walk   RMB look   Shift faster   1-5 fly":"WASD move   RMB look   Q/E down/up   Wheel speed");
  GUI.Label(new Rect(28,103,450,24),"P compare    U low confidence    F9 gate    "+(site.infrastructure.activeSelf?(pilot?(review?"SURVEY + ORANGE":"SURVEY"):"PILOT 2"):"OFF"));}
 }
 }

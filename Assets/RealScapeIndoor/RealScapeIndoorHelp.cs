@@ -5,6 +5,10 @@ public sealed partial class RealScapeIndoorFly {
  GUIStyle hebrew,heading,keys,button;
  Font helpFont;
  static readonly string[,] commands={
+ {"T","התחלת סיור אוטומטי או חזרה לשליטה ידנית"},
+ {"Space","השהיה והמשך של הסיור"},
+ {"- / +","האטה והאצה של הסיור"},
+ {"M / C","מפת חומרים / מפת ודאות ולחיצה לבדיקה"} ,
  {"1 – 5","מעבר לתצפיות בשטח וחזרה לטיסה"},
  {"6","הליכה בכניסה לבית"},
  {"7 / 8","מעבר לחדרים בתוך הבית"},
@@ -23,11 +27,12 @@ public sealed partial class RealScapeIndoorFly {
  {"V","הצגה או הסתרה של הצמחייה"},
  {"B","מעבר בין פירוט דינמי לפירוט מלא של העצים"},
  {"H","הצגה או הסתרה של נתוני הביצועים והמיקום"},
- {"F1","פתיחה וסגירה של ההוראות"},
- {"Esc","סגירת ההוראות או יציאה כשהחלון סגור"}
+ {"G / J","סיור בשביל כורכר / מקור, שדרוג והשוואה"},
+ {"F11","מעבר בין חלון למסך מלא"},
+ {"Esc","סגירת ההוראות, עצירת הסיור או יציאה"}
  };
  // IMGUI draws in visual order. Keep Latin shortcuts in their own column.
- static string Visual(string s){var a=s.ToCharArray();System.Array.Reverse(a);return new string(a);}
+ internal static string Visual(string s){var a=s.ToCharArray();System.Array.Reverse(a);return new string(a);}
  static void Fill(Rect r,Color color){var old=GUI.color;GUI.color=color;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
  void DrawHelp(){
  if(hebrew==null){
@@ -39,16 +44,18 @@ public sealed partial class RealScapeIndoorFly {
  keys.normal.textColor=new Color(.54f,.93f,.84f);
  button=new GUIStyle(GUI.skin.button){font=helpFont,fontSize=17,fontStyle=FontStyle.Bold};
  }
- float scale=Mathf.Min(Screen.width/640f,Screen.height/839f,Mathf.Max(1f,Screen.height/1000f));
+ float scale=Mathf.Min(Screen.width/640f,Screen.height/1004f,Mathf.Max(1f,Screen.height/1000f));
  var previous=GUI.matrix;
  GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
  float w=Screen.width/scale,h=Screen.height/scale;
  if(!help){
+ DrawTour(w,h);
+ DrawMap(w,h);TrailControls(w);
  if(GUI.Button(new Rect(w-150,14,136,40),Visual("הוראות")+"   F1",button))help=true;
  }else{
  Fill(new Rect(0,0,w,h),new Color(0,0,0,.53f));
- GUI.BeginGroup(new Rect((w-600)/2,(h-801)/2,600,801));
- Fill(new Rect(0,0,600,801),new Color(.045f,.10f,.125f));
+ GUI.BeginGroup(new Rect((w-600)/2,(h-966)/2,600,966));
+ Fill(new Rect(0,0,600,966),new Color(.045f,.10f,.125f));
  Fill(new Rect(0,0,600,4),new Color(.31f,.83f,.69f));
  GUI.Label(new Rect(85,14,489,40),Visual("הוראות הפעלה"),heading);
  if(GUI.Button(new Rect(18,16,40,36),"X",button))help=false;
@@ -58,7 +65,7 @@ public sealed partial class RealScapeIndoorFly {
  GUI.Label(new Rect(20,y,125,33),commands[i,0],keys);
  GUI.Label(new Rect(148,y,425,33),Visual(commands[i,1]),hebrew);
  }
- if(GUI.Button(new Rect(202,741,196,42),Visual("סגירה")+"   Esc",button))help=false;
+ if(GUI.Button(new Rect(202,906,196,42),Visual("סגירה")+"   Esc",button))help=false;
  GUI.EndGroup();
  }
  GUI.matrix=previous;
