@@ -30,6 +30,9 @@ public sealed partial class RealScapeIndoorFly {
     sealed class Patch {
         public Mesh bed,close,mid;
         public Material mat;
+        public MeshCollider foundation;
+        public Vector3[] nearPoints,midPoints;
+        public bool dirty;
     }
     Patch[] patches;
     Material grit;
@@ -99,6 +102,7 @@ public sealed partial class RealScapeIndoorFly {
             var bed=site.Keep(new Mesh{name="SouthTrack ENU",vertices=verts,uv=uv,triangles=faces});
             patches[i]=new Patch{bed=bed,mat=current,close=Stones(chips[i],false),mid=Stones(chips[i],true)};
         }
+        BuildStonePhysics(chips);
         Debug.Log("Gravel ready: 100 m SouthTrack");
     }
     readonly Plane[] trackPlanes=new Plane[6];
@@ -107,6 +111,7 @@ public sealed partial class RealScapeIndoorFly {
         GeometryUtility.CalculateFrustumPlanes(site.view,trackPlanes);
         for(int i=0;i<40;i+=gravel==2?2:1){
             var p=patches[i];
+            if(p.dirty)UploadChips(p);
             float d=p.bed.bounds.SqrDistance(transform.position);
             if(d>=10000||!GeometryUtility.TestPlanesAABB(trackPlanes,p.bed.bounds))continue;
             Graphics.DrawMesh(p.bed,Matrix4x4.identity,p.mat,0,site.view);
@@ -125,9 +130,17 @@ public sealed partial class RealScapeIndoorFly {
         if(site.MapOn)site.SetMap(false);
         BeginTour();trail=true;site.view.nearClipPlane=.045f;site.view.fieldOfView=68;
         TrailPose(0);
+        Debug.Log("Gravel walk started");
     }
     void TrailControls(float w){
         if(site.MapOn)return;
+        if(gravel!=0){
+            if(GUI.Button(new Rect(w-201,284,187,38),stonePhysics?"Physics ON    L":"Physics OFF    L",button))stonePhysics=!stonePhysics;
+            if(stonePhysics){
+                if(GUI.Button(new Rect(w-201,328,187,38),"Kick gravel    K",button))KickStone();
+                if(hud)GUI.Box(new Rect(w-201,372,187,28),$"Dynamic {nearCount}   Static {staticCount}");
+            }
+        }
         if(GUI.Button(new Rect(w-201,196,187,38),trail?"Stop walk    G":"Gravel walk    G",button))TrailTour();
         if(GUI.Button(new Rect(w-201,240,187,38),Options[gravel]+"    J",button))gravel=(gravel+1)%3;
     }

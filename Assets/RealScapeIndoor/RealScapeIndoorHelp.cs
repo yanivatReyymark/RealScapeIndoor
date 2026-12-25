@@ -28,6 +28,7 @@ public sealed partial class RealScapeIndoorFly {
  {"B","מעבר בין פירוט דינמי לפירוט מלא של העצים"},
  {"H","הצגה או הסתרה של נתוני הביצועים והמיקום"},
  {"G / J","סיור בשביל כורכר / מקור, שדרוג והשוואה"},
+ {"L / K","הפעלת פיזיקה בשביל / בעיטה באבן קרובה"},
  {"F11","מעבר בין חלון למסך מלא"},
  {"Esc","סגירת ההוראות, עצירת הסיור או יציאה"}
  };
@@ -60,10 +61,10 @@ public sealed partial class RealScapeIndoorFly {
  GUI.Label(new Rect(85,14,489,40),Visual("הוראות הפעלה"),heading);
  if(GUI.Button(new Rect(18,16,40,36),"X",button))help=false;
  for(int i=0;i<commands.GetLength(0);i++){
- float y=65+i*33;
- if(i%2==0)Fill(new Rect(16,y,568,33),new Color(1,1,1,.055f));
- GUI.Label(new Rect(20,y,125,33),commands[i,0],keys);
- GUI.Label(new Rect(148,y,425,33),Visual(commands[i,1]),hebrew);
+ float y=62+i*32;
+ if(i%2==0)Fill(new Rect(16,y,568,32),new Color(1,1,1,.055f));
+ GUI.Label(new Rect(20,y,125,32),commands[i,0],keys);
+ GUI.Label(new Rect(148,y,425,32),Visual(commands[i,1]),hebrew);
  }
  if(GUI.Button(new Rect(202,906,196,42),Visual("סגירה")+"   Esc",button))help=false;
  GUI.EndGroup();

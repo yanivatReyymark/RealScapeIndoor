@@ -32,7 +32,10 @@ public sealed partial class RealScapeIndoorFly : MonoBehaviour {
   transform.rotation=Quaternion.Euler(pitch,yaw,0);body.enabled=true;
  }
  public CollisionFlags Walk(Vector3 delta){return body.Move(delta+Vector3.down*(3*Time.deltaTime));}
- void Start(){InitDisplay();Go(0);BuildTrail();if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-autoTour")>=0)BeginTour();}
+ void Start(){InitDisplay();Go(0);BuildTrail();
+ var args=System.Environment.GetCommandLineArgs();
+ if(System.Array.IndexOf(args,"-gravelTour")>=0)TrailTour();
+ else if(System.Array.IndexOf(args,"-autoTour")>=0)BeginTour();}
  bool pilot=true,review;
  void SetPilot(bool on){
   pilot=on;
@@ -64,6 +67,10 @@ public sealed partial class RealScapeIndoorFly : MonoBehaviour {
  if(Input.GetKeyDown(KeyCode.C))ToggleConfidence();
  if(Input.GetKeyDown(KeyCode.G)){TrailTour();return;}
  if(Input.GetKeyDown(KeyCode.J)&&!site.MapOn)gravel=(gravel+1)%3;
+ if(!site.MapOn&&gravel!=0){
+ if(Input.GetKeyDown(KeyCode.L))stonePhysics=!stonePhysics;
+ if(Input.GetKeyDown(KeyCode.K))KickStone();
+ }
  if(TourInput())return;
  for(int i=0;i<5;i++)if(Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1+i)))Go(i);
  if(Input.GetKeyDown(KeyCode.F2))Go(6);
